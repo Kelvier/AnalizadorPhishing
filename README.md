@@ -1,6 +1,48 @@
 # PhishCheck
 
+Analizador local de correos 0.eml0 para triaje inicial de phishing. Proyecto de portfolio en Python, sin dependencias externas.
+
+![Vista previa del informe de PhishCheck](phishcheck-preview.svg)
+
+## Funcionalidades
+
+- Lee cabeceras, texto, HTML, enlaces y adjuntos con la librería estándar 0email0.
+- Expone SPF, DKIM y DMARC de 0Authentication-Results0; usa 0Received-SPF0 como alternativa para SPF. No valida firmas ni DNS por su cuenta.
+- Detecta diferencias entre 0From0 y 0Reply-To0, dominios parecidos a marcas, nombres visibles que mencionan una marca con otro dominio y enlaces cuyo texto parece una URL distinta al destino.
+- Calcula SHA-256 de los adjuntos y puede consultar hashes y URLs en VirusTotal. Nunca sube archivos.
+- Da una puntuación de 0 a 100, explica cada regla activada y recomienda una acción.
+- Incluye una interfaz web local de arrastrar y soltar. Limita los archivos a 10 MB.
+- Incluye pruebas de regresión sin acceso de red.
+
+## Requisitos
+
+Python 3.10 o posterior. No hay paquetes que instalar.
+
+## Uso desde terminal
+
+```powershell
+python phishcheck.py correo-sospechoso.eml
+python phishcheck.py correo-sospechoso.eml --json
+```
+
+## Interfaz web local
+
+```powershell
+python web.py
+```
+
+Abre <http://127.0.0.1:8000>. El servidor escucha solo en loopback y no está pensado para publicarse directamente en Internet.
+
+## VirusTotal opcional
+
+La clave es personal de tu cuenta y no se puede generar desde este proyecto. Créala o consulta la sección API key de tu cuenta de [VirusTotal](https://www.virustotal.com/gui/my-apikey) y guárdala en la variable de entorno 0VT_API_KEY0; no la pongas en el código ni en Git.
+
+```powershell
+# PhishCheck
+
 Analizador local de correos `.eml` para triaje inicial de phishing. Proyecto de portfolio en Python, sin dependencias externas.
+
+![Vista previa del informe de PhishCheck](phishcheck-preview.svg)
 
 ## Funcionalidades
 
